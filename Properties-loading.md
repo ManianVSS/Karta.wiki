@@ -9,18 +9,18 @@ Same property groups in multiple files will get merged and the existing mapping 
 
 ### Example of property definition<br/>
 Lets assume we have a Serializable data structure as follows <br/>
-`@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class ComplexDataStructure implements Serializable
-{
-   private static final long               serialVersionUID = 1L;
-   private int                             intVal;
-   private float                           floatVal;
-   private String[]                        stringVal;
-   private Date                            dateval;
-   private ArrayList<ComplexDataStructure> children;
+`@Data<br/>
+@NoArgsConstructor<br/>
+@AllArgsConstructor<br/>
+@Builder<br/>
+public class ComplexDataStructure implements Serializable<br/>
+{<br/>
+   private static final long               serialVersionUID = 1L;<br/>
+   private int                             intVal;<br/>
+   private float                           floatVal;<br/>
+   private String[]                        stringVal;<br/>
+   private Date                            dateval;<br/>
+   private ArrayList<ComplexDataStructure> children;<br/>
 }`<br/>
 <br/>
 , this can be defined in a YAML property file under a  group name say "SomeStepDefinition" as follows <br/>

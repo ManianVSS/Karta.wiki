@@ -19,7 +19,7 @@ defaultStepRunnerPlugin: Kriya
 defaultTestDataSourcePlugins:
   - DataFilesTestDataSource
 
-# The list of property files (yaml) to load properties from
+# The list of property files to load properties from (YAML/JSON/XML based on file extention)
 propertyFiles:
   - KartaRuntimeProperties.yaml
 

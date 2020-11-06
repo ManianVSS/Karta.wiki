@@ -25,12 +25,12 @@ propertyFiles:
 
 ### The SSL connection properties for Karta if enabling SSL for node communication
 sslProperties:
-  trustStoreType: jks
-  trustStore: "${KARTA_HOME}/bin/trustStore.jks"
-  trustStorePassword: changeit
-  keyStoreType: pkcs12
-  keyStore: "${KARTA_HOME}/bin/keyStore.p12"
-  keyStorePassword: changeit
+  trustStoreType: jks<br/>
+  trustStore: "${KARTA_HOME}/bin/trustStore.jks"<br/>
+  trustStorePassword: changeit<br/>
+  keyStoreType: pkcs12<br/>
+  keyStore: "${KARTA_HOME}/bin/keyStore.p12"<br/>
+  keyStorePassword: changeit<br/>
 
 ### The name of this node
 nodeName: local

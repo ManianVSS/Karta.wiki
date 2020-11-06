@@ -37,8 +37,8 @@ nodeName: local
 
 ### List of nodes/minions
 ###e.g.
-nodes:\newline
-  - name: Node1
+nodes:
+  - name: Node1 <br/>
     host: localhost
     port: 17171
     enableSSL: true

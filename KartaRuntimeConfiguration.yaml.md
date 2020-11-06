@@ -36,21 +36,20 @@ sslProperties:
 nodeName: local
 
 ### List of nodes/minions
-###e.g.
 nodes:
-  - name: Node1 <br/>
-    host: localhost
-    port: 17171
-    enableSSL: true
-    nodeType: RMI
-    minion: true
-    
-  - name: Node2
-    host: localhost
-    port: 18090
-    enableSSL: true
-    nodeType: REST
-    minion: true
+  - name: Node1<br/>
+    host: localhost<br/>
+    port: 17171<br/>
+    enableSSL: true<br/>
+    nodeType: RMI<br/>
+    minion: true<br/>
+    <br/>
+  - name: Node2<br/>
+    host: localhost<br/>
+    port: 18090<br/>
+    enableSSL: true<br/>
+    nodeType: REST<br/>
+    minion: true<br/>
 
 ### Number of threads to use to run tests with
 testThreadCount: 1

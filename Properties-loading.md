@@ -9,7 +9,7 @@ Same property groups in multiple files will get merged and the existing mapping 
 
 ### Example of property definition<br/>
 Lets assume we have a Serializable data structure as follows <br/>
-`@Data<br/>
+@Data<br/>
 @NoArgsConstructor<br/>
 @AllArgsConstructor<br/>
 @Builder<br/>
@@ -21,34 +21,33 @@ public class ComplexDataStructure implements Serializable<br/>
    private String[]                        stringVal;<br/>
    private Date                            dateval;<br/>
    private ArrayList<ComplexDataStructure> children;<br/>
-}`<br/>
+}<br/>
 <br/>
 , this can be defined in a YAML property file under a  group name say "SomeStepDefinition" as follows <br/>
-`SomeStepDefinition:
-  complexDataStructure:
-    intVal: 10
-    floatVal: 1.0
-    stringVal:
-      - str1
-      - str2
-      - str3
-    dateval: 2020-01-01
-    children:
-      - intVal: 20
-        floatVal: 2.0
-        stringVal:
-          - str3
-          - str4
-          - str5
-        dateval: 2020-01-02
-      - intVal: 30
-        floatVal: 3.0
-        stringVal:
-          - str6
-          - str7
-          - str9
-        dateval: 2020-01-03
-`
+SomeStepDefinition:<br/>
+  complexDataStructure:<br/>
+    intVal: 10<br/>
+    floatVal: 1.0<br/>
+    stringVal:<br/>
+      - str1<br/>
+      - str2<br/>
+      - str3<br/>
+    dateval: 2020-01-01<br/>
+    children:<br/>
+      - intVal: 20<br/>
+        floatVal: 2.0<br/>
+        stringVal:<br/>
+          - str3<br/>
+          - str4<br/>
+          - str5<br/>
+        dateval: 2020-01-02<br/>
+      - intVal: 30<br/>
+        floatVal: 3.0<br/>
+        stringVal:<br/>
+          - str6<br/>
+          - str7<br/>
+          - str9<br/>
+        dateval: 2020-01-03<br/>
 <br/>
 And this property can be easily mapped in code as follows <br/>
 `public class SomeStepDefinitions

@@ -9,60 +9,60 @@ Same property groups in multiple files will get merged and the existing mapping 
 
 ### Example of property definition<br/>
 Lets assume we have a Serializable data structure as follows <br/>
-@Data<br/>
-@NoArgsConstructor<br/>
-@AllArgsConstructor<br/>
-@Builder<br/>
-public class ComplexDataStructure implements Serializable<br/>
-{<br/>
-   private static final long               serialVersionUID = 1L;<br/>
-   private int                             intVal;<br/>
-   private float                           floatVal;<br/>
-   private String[]                        stringVal;<br/>
-   private Date                            dateval;<br/>
-   private ArrayList<ComplexDataStructure> children;<br/>
-}<br/>
+`@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ComplexDataStructure implements Serializable
+{
+   private static final long               serialVersionUID = 1L;
+   private int                             intVal;
+   private float                           floatVal;
+   private String[]                        stringVal;
+   private Date                            dateval;
+   private ArrayList<ComplexDataStructure> children;
+}`<br/>
 <br/>
 , this can be defined in a YAML property file under a  group name say "SomeStepDefinition" as follows <br/>
----<br/>
-SomeStepDefinition:<br/>
-  complexDataStructure:<br/>
-    intVal: 10<br/>
-    floatVal: 1.0<br/>
-    stringVal:<br/>
-      - str1<br/>
-      - str2<br/>
-      - str3<br/>
-    dateval: 2020-01-01<br/>
-    children:<br/>
-      - intVal: 20<br/>
-        floatVal: 2.0<br/>
-        stringVal:<br/>
-          - str3<br/>
-          - str4<br/>
-          - str5<br/>
-        dateval: 2020-01-02<br/>
-      - intVal: 30<br/>
-        floatVal: 3.0<br/>
-        stringVal:<br/>
-          - str6<br/>
-          - str7<br/>
-          - str9<br/>
-        dateval: 2020-01-03<br/>
+`SomeStepDefinition:
+  complexDataStructure:
+    intVal: 10
+    floatVal: 1.0
+    stringVal:
+      - str1
+      - str2
+      - str3
+    dateval: 2020-01-01
+    children:
+      - intVal: 20
+        floatVal: 2.0
+        stringVal:
+          - str3
+          - str4
+          - str5
+        dateval: 2020-01-02
+      - intVal: 30
+        floatVal: 3.0
+        stringVal:
+          - str6
+          - str7
+          - str9
+        dateval: 2020-01-03
+`
 <br/>
 And this property can be easily mapped in code as follows <br/>
-public class SomeStepDefinitions<br/>
-{<br/>
-   @PropertyMapping( group = "SomeStepDefinition", value = "complexDataStructure" )<br/>
-   private ComplexDataStructure complexDataStructure;<br/>
-   // This value can now be injected automatically during runtime when Kriya plugin initializes step definition classes
-<br/>
+`public class SomeStepDefinitions
+{
+   @PropertyMapping( group = "SomeStepDefinition", value = "complexDataStructure" )
+   private ComplexDataStructure complexDataStructure;
+`
 
 ### Configurator
 Configurator class defines a properties store and provides methods to merge multiple property files and load the properties on an object. <br/>
 //e.g.<br/>
-  MyClass object= new MyClass();object
-  Configurator configurator= new Configurator();c
-  configurator.mergePropertiesFiles( "propertyfile1.yaml", "propertyfile2.json","propertyfile3.xml");<br/>
-  configurator.loadProperties( object);<br/>
+`  MyClass object= new MyClass();object
+  Configurator configurator= new Configurator();
+  configurator.mergePropertiesFiles( "propertyfile1.yaml", "propertyfile2.json","propertyfile3.xml");
+  configurator.loadProperties( object);
+`
 

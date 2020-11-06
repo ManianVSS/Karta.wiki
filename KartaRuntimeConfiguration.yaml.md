@@ -1,29 +1,29 @@
-# The Karta runtime configuration file. Refer to the comments on each field.
-# Environment and java system properties passed are expanded for the template variables with syntax ${varName} example: ${KARTA_HOME}
+## The Karta runtime configuration file. Refer to the comments on each field.
+### Environment and java system properties passed are expanded for the template variables with syntax ${varName} example: ${KARTA_HOME}
 
-# List of directories where plugin jars are to be loaded from
+### List of directories where plugin jars are to be loaded from
 pluginsDirectories:
   - "${KARTA_HOME}/plugins/"
   - "."
-# The list of plugin names which are to be enabled. Only enabled plugins are intialized and closed
+### The list of plugin names which are to be enabled. Only enabled plugins are intialized and closed
 enabledPlugins:
   - Kriya
   - DataFilesTestDataSource
   - LoggingTestEventListener
 
-# The default feature source parser plugin name
+### The default feature source parser plugin name
 defaultFeatureSourceParserPlugin: Kriya
-# The default step runner plugin name
+### The default step runner plugin name
 defaultStepRunnerPlugin: Kriya
-# The default list of test data source plugin name
+### The default list of test data source plugin name
 defaultTestDataSourcePlugins:
   - DataFilesTestDataSource
 
-# The list of property files to load properties from (YAML/JSON/XML based on file extention)
+### The list of property files to load properties from (YAML/JSON/XML based on file extention)
 propertyFiles:
   - KartaRuntimeProperties.yaml
 
-# The SSL connection properties for Karta if enabling SSL for node communication
+### The SSL connection properties for Karta if enabling SSL for node communication
 sslProperties:
   trustStoreType: jks
   trustStore: "${KARTA_HOME}/bin/trustStore.jks"
@@ -32,11 +32,11 @@ sslProperties:
   keyStore: "${KARTA_HOME}/bin/keyStore.p12"
   keyStorePassword: changeit
 
-# The name of this node
+### The name of this node
 nodeName: local
 
-# List of nodes/minions
-#e.g.
+### List of nodes/minions
+###e.g.
 nodes:
   - name: Node1
     host: localhost
@@ -52,5 +52,5 @@ nodes:
     nodeType: REST
     minion: true
 
-# Number of threads to use to run tests with
+### Number of threads to use to run tests with
 testThreadCount: 1

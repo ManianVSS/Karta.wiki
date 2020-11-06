@@ -37,7 +37,7 @@ nodeName: local
 
 ### List of nodes/minions
 ###e.g.
-nodes:
+nodes:\newline
   - name: Node1
     host: localhost
     port: 17171

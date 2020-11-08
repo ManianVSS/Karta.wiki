@@ -1,4 +1,4 @@
-## The Karta runtime configuration file. Refer to the comments on each field.
+## The Karta configuration file. Refer to the comments on each field.
 ### Environment and java system properties passed are expanded for the template variables with syntax ${varName} example: ${KARTA_HOME}
 
 ### List of directories where plugin jars are to be loaded from

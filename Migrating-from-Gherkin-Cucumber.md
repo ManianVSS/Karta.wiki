@@ -2,7 +2,7 @@ To convert a Gherkin Feature file to Kriya feature file (Yaml based), use the co
 
 java -cp .\*;..\lib\* org.mvss.karta.samples.tools.GherkinToYamlConvertor
 
-usage: Gherkin to YAML converter</br>
+usage: Gherkin to YAML converter
  -d,--featureFilesDirectory <arg>   feature file directory to convert
  -f,--featureFile <arg>             feature file to convert
  -g,--generateTestCatalog <arg>     generate test catalog file
